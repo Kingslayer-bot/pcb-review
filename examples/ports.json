@@ -1,0 +1,284 @@
+{
+  "专项": {
+    "PCB-020": {
+      "proof": {
+        "both_ends_isolated": {
+          "confirmed": true,
+          "evidence": "示例记录1"
+        },
+        "fixture_identity": {
+          "confirmed": true,
+          "evidence": "示例记录2"
+        },
+        "end_views": {
+          "confirmed": true,
+          "evidence": "示例记录3"
+        },
+        "continuity_and_isolation_criteria": {
+          "confirmed": true,
+          "evidence": "示例记录4"
+        },
+        "complete_scan": {
+          "confirmed": true,
+          "evidence": "示例记录5"
+        }
+      },
+      "terminals": [
+        "A1",
+        "B1",
+        "A2",
+        "B2"
+      ],
+      "end_sides": {
+        "A1": "first",
+        "A2": "first",
+        "B1": "second",
+        "B2": "second"
+      },
+      "expected_pairs": [
+        [
+          "A1",
+          "B1"
+        ],
+        [
+          "A2",
+          "B2"
+        ]
+      ],
+      "observations": [
+        [
+          "A1",
+          "B1",
+          true,
+          "测量1"
+        ],
+        [
+          "A1",
+          "A2",
+          false,
+          "测量2"
+        ],
+        [
+          "A1",
+          "B2",
+          false,
+          "测量3"
+        ],
+        [
+          "B1",
+          "A2",
+          false,
+          "测量4"
+        ],
+        [
+          "B1",
+          "B2",
+          false,
+          "测量5"
+        ],
+        [
+          "A2",
+          "B2",
+          true,
+          "测量6"
+        ]
+      ],
+      "依据": "两端离板通断记录"
+    },
+    "PCB-181": {
+      "proof": {
+        "complete_cut": {
+          "confirmed": true,
+          "evidence": "示例记录1"
+        },
+        "no_bypass": {
+          "confirmed": true,
+          "evidence": "示例记录2"
+        },
+        "direction_checked": {
+          "confirmed": true,
+          "evidence": "示例记录3"
+        },
+        "same_window": {
+          "confirmed": true,
+          "evidence": "示例记录4"
+        },
+        "ranges_traceable": {
+          "confirmed": true,
+          "evidence": "示例记录5"
+        },
+        "budget_preapproved": {
+          "confirmed": true,
+          "evidence": "示例记录6"
+        },
+        "common_reference": {
+          "confirmed": true,
+          "evidence": "示例记录7"
+        }
+      },
+      "identity": {
+        "design_revision": "示例板",
+        "fixture": "试验台",
+        "work_condition": "恒定负载",
+        "measurement_window": "同一秒内"
+      },
+      "kcl_budget_A": 0.1,
+      "依据": "直流端口测量",
+      "mode": "dc",
+      "positive": [
+        {
+          "id": "positive1",
+          "current_A": [
+            0.99,
+            1.01
+          ],
+          "voltage_V": [
+            4.99,
+            5.01
+          ]
+        },
+        {
+          "id": "positive2",
+          "current_A": [
+            0.99,
+            1.01
+          ],
+          "voltage_V": [
+            4.99,
+            5.01
+          ]
+        }
+      ],
+      "return": [
+        {
+          "id": "return1",
+          "current_A": [
+            0.99,
+            1.01
+          ],
+          "voltage_V": [
+            0,
+            0.01
+          ]
+        },
+        {
+          "id": "return2",
+          "current_A": [
+            0.99,
+            1.01
+          ],
+          "voltage_V": [
+            0,
+            0.01
+          ]
+        }
+      ]
+    },
+    "PCB-034": {
+      "proof": {
+        "complete_cut": {
+          "confirmed": true,
+          "evidence": "示例记录1"
+        },
+        "no_bypass": {
+          "confirmed": true,
+          "evidence": "示例记录2"
+        },
+        "direction_checked": {
+          "confirmed": true,
+          "evidence": "示例记录3"
+        },
+        "same_window": {
+          "confirmed": true,
+          "evidence": "示例记录4"
+        },
+        "ranges_traceable": {
+          "confirmed": true,
+          "evidence": "示例记录5"
+        },
+        "budget_preapproved": {
+          "confirmed": true,
+          "evidence": "示例记录6"
+        },
+        "comparable_derating": {
+          "confirmed": true,
+          "evidence": "示例记录7"
+        }
+      },
+      "identity": {
+        "design_revision": "示例板",
+        "fixture": "试验台",
+        "work_condition": "恒定负载",
+        "measurement_window": "同一秒内"
+      },
+      "kcl_budget_A": 0.1,
+      "依据": "线缆降额表与分流测量",
+      "demand_A": [
+        1.99,
+        2.01
+      ],
+      "poles": {
+        "positive": {
+          "shared_derated_A": [
+            2.5,
+            2.6
+          ],
+          "branches": [
+            {
+              "id": "positive1",
+              "current_A": [
+                0.99,
+                1.01
+              ],
+              "derated_A": [
+                1.3,
+                1.4
+              ]
+            },
+            {
+              "id": "positive2",
+              "current_A": [
+                0.99,
+                1.01
+              ],
+              "derated_A": [
+                1.3,
+                1.4
+              ]
+            }
+          ]
+        },
+        "return": {
+          "shared_derated_A": [
+            2.5,
+            2.6
+          ],
+          "branches": [
+            {
+              "id": "return1",
+              "current_A": [
+                0.99,
+                1.01
+              ],
+              "derated_A": [
+                1.3,
+                1.4
+              ]
+            },
+            {
+              "id": "return2",
+              "current_A": [
+                0.99,
+                1.01
+              ],
+              "derated_A": [
+                1.3,
+                1.4
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
