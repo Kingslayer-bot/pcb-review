@@ -4,6 +4,17 @@
 
 Find narrow traces, tight clearances and misplaced bypass capacitors before your next board revision. Use the Python checks on their own or give an AI assistant the 196 review rules to examine layout, power, signal integrity, protection, testing and thermal design.
 
+## Design with the rules from the first placement
+
+Ask the assistant to apply all 196 rules before routing. It should read the project, map the current paths, reserve probe access, and recheck affected nets after each change. The layout workflow separates design decisions from later measurements.
+
+```sh
+python -B scripts/layout.py
+python -B scripts/layout.py board.epcb2 --out facts
+```
+
+The first command lists every design obligation. The second extracts board settings and geometry without asking for limits. EasyEDA Pro boards get additional placement and routing measurements when Shapely 2.x is available. KiCad reads adjacent project settings when present. See [scope and evidence](references/layout.md). The assistant records design decisions and checks coverage with `--finish`.
+
 ## What can I open?
 
 | Input | What you can check |
