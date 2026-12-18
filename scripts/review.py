@@ -53,15 +53,15 @@ def geometry(board,raw,width,gap,extended):
         narrow=[x for x in widths if x[0]<width]
         for w,l,n,z in narrow:
             details.append([number(10),FAIL,l,n,z,geo.show(w),geo.show(width)])
-        incomplete='圆弧' in skipped or '其他铜图形' in skipped
-        if incomplete:desc+='。另查圆弧或其他铜图形'
+        incomplete='无网络图形' in skipped or '圆弧' in skipped or '其他铜图形' in skipped
+        if incomplete:desc+='。另查未覆盖的铜图形'
         results[10]=(FAIL if narrow else WAIT if incomplete else PASS,geo.show(width),desc+f'。低于下限 {len(narrow)} 段','加宽标出的线段，检查焊盘出口和相邻铜距。' if narrow else '核对未识别图形。' if incomplete else '')
     else:results[10]=(WAIT,geo.show(width),'未找到有网络的直线走线','检查铜层、网络和导出内容。')
     pairs=list(geo.gaps(items,float(gap)))
     msg='已查同层异网直线和普通通孔'
     if board.suffix.lower()=='.csv':msg='仅检查表内直线，另查未导出的铜图形'
     if extended:
-        if board.suffix.lower()=='.csv':raise ValueError('扩展检查需要原生板文件')
+        if board.suffix.lower()!='.epcb2':raise ValueError('--extended requires EasyEDA Pro .epcb2')
         try:
             more=list(extra(board,float(gap)))
         except ImportError as e:
@@ -163,6 +163,7 @@ def review(board,config,manual,width,gap,extended):
                 tip={173:'分列导通、开关和辅助供电损耗，先处理最大损耗项，再按相同负载复测。',26:'沿供电和返回路径分段测压降，优先处理压降最大的连接点或窄铜段。',30:'定位热点，复查分流、铜截面和散热条件。',196:'调整垫片厚度或安装高度，再检查各处间隙是否同时合格。'}.get(i,tip)
         if state in (PASS,NA):tip=''
         limit=limit.strip()
+        if origin=='未填写':state='未检查'
         rows.append([code,rule['类别'],rule['检查项目'],state,origin,limit,note,tip,results.get(i,('',))[0]])
     counts=Counter(x[3] for x in rows)
     auto=Counter(v[0] for v in results.values())
@@ -175,11 +176,11 @@ def report(folder,res,source):
     cols='编号 结果 层 网络 对象 实际值 下限'.split()
     writecsv(folder/'审查表.csv',headers,rows)
     writecsv(folder/'问题明细.csv',cols,details)
-    data=dict(板文件=name,文件校验值=sha,限值依据=source,统计={s:counts[s] for s in STATES},自动检查={s:auto[s] for s in STATES[:3]},问题位置数=len(details))
+    data=dict(板文件=name,文件校验值=sha,限值依据=source,统计={s:counts[s] for s in STATES+['未检查']},自动检查={s:auto[s] for s in STATES[:3]},问题位置数=len(details))
     print(json.dumps(data,ensure_ascii=False))
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('board',type=Path,help='板文件、工程文件、工程目录或走线表')
+    p.add_argument('board',type=Path,help='KiCad .kicad_pcb / EasyEDA Pro .epcb2 / .eprj3 / CSV')
     p.add_argument('--width',required=True,help='最小线宽，如 6mil')
     p.add_argument('--gap',required=True,help='最小异网间距，如 0.15mm')
     p.add_argument('--source',required=True,help='限值依据')
@@ -209,7 +210,7 @@ def main():
         reports=[review(b,cfg,manual,width,gap,a.extended) for b in boards]
         for b,r in zip(boards,reports):report(a.out/b.stem if len(boards)>1 else a.out,r,a.source)
         if len(boards)>1:
-            writecsv(a.out/'各板汇总.csv',['板文件',*STATES,'自动检查项数'],[[r[0],*[r[4][s] for s in STATES],sum(r[5].values())] for r in reports])
+            writecsv(a.out/'各板汇总.csv',['板文件',*STATES,'未检查','自动检查项数'],[[r[0],*[r[4][s] for s in STATES+['未检查']],sum(r[5].values())] for r in reports])
     except (ValueError,OSError,LookupError,TypeError,ArithmeticError,AttributeError,csv.Error) as e:
         p.error('检查输入和文件格式：'+str(e))
 if __name__=='__main__':main()

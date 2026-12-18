@@ -20,8 +20,8 @@ def boards(path):
         found=list(path.glob('*.eprj3'))
         if len(found)!=1: raise ValueError('目录中应有一个 .eprj3 文件，或直接指定 .epcb2')
         path=found[0]
-    if path.suffix.lower() in ('.epcb2','.csv'): return [path]
-    if path.suffix.lower()!='.eprj3': raise ValueError('请选择 .epcb2、.eprj3 或走线 CSV')
+    if path.suffix.lower() in ('.epcb2','.csv','.kicad_pcb'): return [path]
+    if path.suffix.lower()!='.eprj3': raise ValueError('请选择 .kicad_pcb、.epcb2、.eprj3 或走线 CSV')
     q=json.loads(path.read_text('utf-8-sig'))['profile']
     folder=(path.parent/'pcb').resolve()
     files=[]
@@ -52,6 +52,10 @@ def read(path,raw):
             scale=Decimal(1) if unit=='mil' else Decimal('.0254')
             add(r['层'],r['网络'],f'第{i}行',*(Decimal(r[k])/scale for k in ('X1','Y1','X2','Y2')),length(r['线宽']+unit))
         if not widths:raise ValueError('走线表为空')
+        return widths,items,skipped
+    if path.suffix.lower()=='.kicad_pcb':
+        from kicad import read_board
+        read_board(raw,add,skipped)
         return widths,items,skipped
     active=False
     docs=0
